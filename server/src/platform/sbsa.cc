@@ -80,8 +80,6 @@ public:
 
         set_compatible_from_uart_variant(_uart_variant);
 
-        query_psci_method();
-
         // Disable ACPI visibility for L4Re components, such as fiasco and io
         efi.disable_acpi();
       }

@@ -24,6 +24,14 @@ public:
     #endif
   }
 
+  void init_dt() override
+  {
+    Platform_dt<Platform_arm>::init_dt();
+
+    if (dt.have_fdt())
+      query_psci_method();
+  }
+
   void setup_kernel_options(L4_kernel_options::Options *lko) override
   {
     lko->core_spin_addr = dt.have_fdt() ? dt.cpu_release_addr() : -1ULL;

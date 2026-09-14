@@ -33,6 +33,11 @@ class Platform_arm_imx
   {
     _wdog_phys = 0;
 
+#if defined(PLATFORM_TYPE_imx8m) || defined(PLATFORM_TYPE_imx8x) \
+    || defined(PLATFORM_TYPE_imx8q)
+    set_psci_method(Psci_smc);
+#endif
+
     // set defaults for reg_shift and baud_rate
     kuart.baud      = 115200;
     kuart.reg_shift = 0;

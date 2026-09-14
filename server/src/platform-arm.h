@@ -93,7 +93,7 @@ public:
 
 private:
   EL_Support kernel_type = EL_Support::Unknown;
-  Psci_method _psci_method = Psci_smc;
+  Psci_method _psci_method = Psci_unsupported;
 
   virtual bool arm_switch_to_hyp() { return false; }
 };

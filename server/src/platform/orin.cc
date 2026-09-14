@@ -49,6 +49,8 @@ public:
 
     if (!efi.fdt())
       panic("L4Re needs to be booted with device tree!");
+
+    set_psci_method(Psci_smc);
   }
 
   Boot_modules *modules() override { return this; }
