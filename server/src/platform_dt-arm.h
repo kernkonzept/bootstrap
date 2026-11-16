@@ -17,9 +17,9 @@ class Platform_dt_arm : public Platform_dt<Platform_arm>
 public:
   l4_addr_t get_fdt_addr() const override
   {
-    #if defined(ARCH_arm64)
+    #if defined(__aarch64__)
       return boot_args.r[0];
-    #elif defined(ARCH_arm)
+    #elif defined(__arm__)
       return boot_args.r[2];
     #endif
   }

@@ -26,7 +26,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-#ifdef ARCH_amd64
+#ifdef __x86_64__
 #include "cpu_info.h"
 #include "paging.h"
 #endif
@@ -52,7 +52,7 @@ struct Platform_x86_1 : Platform_x86
     Region_list *ram = mem_manager->ram;
     Region_list *regions = mem_manager->regions;
 
-#ifdef ARCH_amd64
+#ifdef __x86_64__
     // add the page-table on which we're running in 64bit mode
     regions->add(Region::start_size(boot32_info->ptab64_addr,
                                     boot32_info->ptab64_size,
@@ -63,7 +63,7 @@ struct Platform_x86_1 : Platform_x86
                                     ".boot32_info", Region::Boot));
 #endif
 
-#ifdef ARCH_amd64
+#ifdef __x86_64__
     rsdp_start = reinterpret_cast<void *>(boot32_info->rsdp_start);
     rsdp_size = boot32_info->rsdp_size;
     mem_end = boot32_info->mem_end;
@@ -601,7 +601,7 @@ xhci_handoff(Pci_iterator const &dev)
   if (!bar_valid)
     return;
 
-#ifdef ARCH_amd64
+#ifdef __x86_64__
   // Ensure that the BAR is mapped into our linear address space.
   ptab_map_range(_x86_pc_platform.boot32_info->ptab64_addr, addr, addr, size,
                  PTAB_WRITE | PTAB_USER);
@@ -660,7 +660,7 @@ void __main(l4util_mb_info_t *mbi, unsigned long p2, char const *realmode_si,
   Platform_base::platform = &_x86_pc_platform;
   _x86_pc_platform.init();
   init_modules_infos();
-#ifdef ARCH_amd64
+#ifdef __x86_64__
   // remember this info to reserve the memory in setup_memory_map later
   _x86_pc_platform.boot32_info = boot32_info;
   init_cpu_info();

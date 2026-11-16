@@ -911,7 +911,7 @@ legacy_uart(unsigned com_port_or_base, int &com_irq, Serial_board *board)
 class Platform_x86 : public Platform_base
 {
 public:
-#ifdef ARCH_amd64
+#ifdef __x86_64__
   boot32_info_t const *boot32_info;
 #endif
   bool probe() override { return true; }

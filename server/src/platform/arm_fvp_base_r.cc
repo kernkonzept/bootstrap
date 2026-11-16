@@ -16,7 +16,7 @@ class Platform_arm_fvp_base_r : public Platform_arm_fvp_base_common<true>
   void init() override
   {
     // Write timer frequency to CNTFRQ. The kernel expects a valid value.
-#ifdef ARCH_arm64
+#ifdef __aarch64__
     asm volatile ("MSR CNTFRQ_EL0, %x0" : : "r"(100000000));
 #else
     asm volatile ("MCR p15, 0, %0, c14, c0, 0" : : "r"(100000000));
@@ -26,7 +26,7 @@ class Platform_arm_fvp_base_r : public Platform_arm_fvp_base_common<true>
   }
 
   // Only the 32-bit variant is AMP. On 64-bit it's an SMP system.
-#ifdef ARCH_arm
+#ifdef __arm__
   unsigned num_nodes() const override
   { return 4; }
 

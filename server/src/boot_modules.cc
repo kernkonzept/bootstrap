@@ -33,13 +33,13 @@ enum
   // 4 << Image_info_flag_arch_offset: reserved for sparc
   Image_info_flag_arch_riscv   = 5 << Image_info_flag_arch_offset,
 
-#if defined(ARCH_x86) || defined(ARCH_amd64)
+#if defined(__i386__) || defined(__x86_64__)
   Image_info_flag_arch_current = Image_info_flag_arch_x86,
-#elif defined(ARCH_arm) || defined(ARCH_arm64)
+#elif defined(__arm__) || defined(__aarch64__)
   Image_info_flag_arch_current = Image_info_flag_arch_arm,
-#elif defined(ARCH_mips)
+#elif defined(__mips__)
   Image_info_flag_arch_current = Image_info_flag_arch_mips,
-#elif defined(ARCH_riscv)
+#elif defined(__riscv)
   Image_info_flag_arch_current = Image_info_flag_arch_riscv,
 #else
 #error Add your architecture

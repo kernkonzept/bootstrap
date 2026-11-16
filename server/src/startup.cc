@@ -699,7 +699,7 @@ load_elf_module(Boot_modules::Module const &mod, l4_addr_t offset)
   return reinterpret_cast<ElfW(Ehdr) const *>(mod.start)->e_entry + offset;
 }
 
-#ifdef ARCH_mips
+#ifdef __mips__
 extern "C" void syncICache(unsigned long start, unsigned long size);
 #endif
 
@@ -1121,7 +1121,7 @@ startup(char const *cmdline)
   print_module_name(kernel_cmdline, "[KERNEL]");
   printf(" at " l4_addr_fmt "\n", boot_info.kernel_start);
 
-#if defined(ARCH_mips)
+#if defined(__mips__)
   {
     printf("  Flushing caches ...\n");
 #if 0

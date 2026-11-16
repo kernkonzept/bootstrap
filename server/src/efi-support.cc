@@ -13,11 +13,11 @@
 #include "memory.h"
 #include "panic.h"
 
-#if defined(ARCH_x86) || defined(ARCH_amd64)
+#if defined(__i386__) || defined(__x86_64__)
 #include <l4/util/irq.h> // l4util_cli
 #endif
 
-#ifdef ARCH_arm64
+#ifdef __aarch64__
 extern "C" void armv8_disable_mmu(void);
 #endif
 
@@ -153,9 +153,9 @@ Efi::exit_boot_services()
   // UEFI has interrupts enabled as per specification. Fiasco boot protocol
   // requires interrupts to be disabled, though. Overall, ensure all is
   // masked.
-#if defined(ARCH_arm64)
+#if defined(__aarch64__)
   asm volatile("msr DAIFSet, #0xf");
-#elif defined(ARCH_x86) || defined(ARCH_amd64)
+#elif defined(__i386__) || defined(__x86_64__)
   l4util_cli();
 #endif
 }

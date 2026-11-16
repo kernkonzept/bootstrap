@@ -45,7 +45,7 @@ public:
   void reboot_psci()
   {
     register unsigned long r0 asm("r0") = 0x84000009;
-#ifdef ARCH_arm
+#ifdef __arm__
 # define ARCH_EXT             \
     ".arch armv7-a\n"         \
     ".arch_extension sec\n"   \
@@ -66,7 +66,7 @@ public:
     l4_infinite_loop();
   }
 
-#ifdef ARCH_arm
+#ifdef __arm__
   // Must be executed in ARM mode because it uses inline assembly with ARM
   // instruction.
   __attribute__((target("arm")))

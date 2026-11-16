@@ -255,10 +255,10 @@ static inline bool is_rpi5()
 {
   unsigned long m;
 
-#ifdef ARCH_arm64
+#ifdef __aarch64__
   asm volatile("mrs %0, midr_el1" : "=r" (m));
 #endif
-#ifdef ARCH_arm
+#ifdef __arm__
   asm volatile("mrc p15, 0, %0, c0, c0, 0" : "=r" (m));
 #endif
   return (m & 0xff0ffff0) == 0x410fd0b0; // It's an A76 -> rpi5
@@ -275,7 +275,7 @@ class Platform_arm_rpi_mbox : public Platform_arm,
     unsigned rpi_ver;
     unsigned long m;
 
-#ifdef ARCH_arm
+#ifdef __arm__
     asm volatile("mrc p15, 0, %0, c0, c0, 0" : "=r" (m));
     switch ((m >> 4) & 0xf00)
       {
@@ -284,7 +284,7 @@ class Platform_arm_rpi_mbox : public Platform_arm,
       default: rpi_ver = 1; break;
       }
 #endif
-#ifdef ARCH_arm64
+#ifdef __aarch64__
     asm volatile("mrs %0, midr_el1" : "=r" (m));
     if ((m & 0xff0ffff0) == 0x410fd030)
       rpi_ver = 3;

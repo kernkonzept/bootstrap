@@ -31,7 +31,7 @@ class Platform_arm_rv_vexpress : public Platform_single_region_ram<Platform_arm>
                          | L4_kernel_options::F_uart_baud
                          | L4_kernel_options::F_uart_irq;
 
-#if defined ARCH_arm
+#if defined __arm__
     kuart.base_address = 0x10009000;
     unsigned long m;
     asm volatile("mrc p15, 0, %0, c0, c0, 0" : "=r" (m));
