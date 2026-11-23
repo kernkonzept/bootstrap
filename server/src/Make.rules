@@ -167,6 +167,8 @@ DEFINES         += -DPLATFORM_TYPE_$(PLATFORM_TYPE)
 DEFINES         += -DPLATFORM_UART_NR=$(PLATFORM_UART_NR)
 DEFINES         += -DCPU_ABI=$(CPU_ABI)
 DEFINES_$(ARCH) += $(DEFINES_$(ARCH)-$(PLATFORM_TYPE))
+# Offset of bootstrap from the start of RAM, for the Linux Image header
+DEFINES_riscv   += -DBOOTSTRAP_TEXT_OFFSET=$(DEFAULT_RELOC_riscv)
 
 DEFINES_dt.cc               += -D_GNU_SOURCE
 DEFINES_qemu_fw_cfg.cc      += -D_DEFAULT_SOURCE

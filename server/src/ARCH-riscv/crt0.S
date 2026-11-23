@@ -12,6 +12,28 @@
 .globl _start
 _start:
 
+  /*
+   * A Linux RISC-V Image header (Documentation/arch/riscv/boot-image-header.rst)
+   * for boot loaders like U-Boot's booti. They put the image to RAM base +
+   * text_offset, which is where bootstrap is linked to. l4image fills in the
+   * image size.
+   */
+.option push
+.option norvc
+  j 1f                          // code0
+  .word 0                       // code1
+  .dword BOOTSTRAP_TEXT_OFFSET  // text_offset
+  .dword 0                      // image_size, patched by l4image
+  .dword 0                      // flags: little endian
+  .word 2                       // version 0.2
+  .word 0                       // res1
+  .dword 0                      // res2
+  .ascii "RISCV\0\0\0"          // magic (deprecated)
+  .ascii "RSC\x05"              // magic2
+  .word 0                       // res3, PE/COFF offset
+1:
+.option pop
+
 .option push
 .option norelax
   la gp, __global_pointer$
