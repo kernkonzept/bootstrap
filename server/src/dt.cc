@@ -269,7 +269,8 @@ void Dt::after_setup_memory_map()
   unsigned long size = fdt_totalsize(_fdt);
   Region fdt_region = Region::start_size(_fdt, size, ".dtb", Region::Root);
 
-  if (!mem_manager->sysalloc->contains(fdt_region))
+  if (!mem_manager->sysalloc->contains(fdt_region)
+      || (reinterpret_cast<l4_addr_t>(_fdt) & ~L4_PAGEMASK))
     {
       l4_addr_t addr = mem_manager->find_free_ram(size);
       if (!addr)
